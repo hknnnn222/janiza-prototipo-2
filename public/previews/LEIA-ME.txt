@@ -1,0 +1,2 @@
+Coloque aqui fotos próprias dos trabalhos (proporção 4:5, ex.: trabalho-01.webp)
+e preencha previewSrc: '/previews/trabalho-01.webp' em src/data/portfolio.ts.

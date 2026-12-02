@@ -1,0 +1,9 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "testRunner": "vitest",
+  "plugins": ["@stryker-mutator/vitest-runner"],
+  "mutate": ["src/utils/{agenda,whatsapp,date,booking,price,instagram}.ts"],
+  "reporters": ["clear-text", "html"],
+  "coverageAnalysis": "perTest",
+  "thresholds": { "high": 85, "low": 70, "break": 70 }
+}
