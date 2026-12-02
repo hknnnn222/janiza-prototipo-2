@@ -1,7 +1,7 @@
 {
-  "name": "janiza-prototipo-2",
+  "name": "janiza-prototipo-3",
   "version": "1.0.0",
-  "description": "Prototipo 2: landing page de Janiza Lauro Nail Designer com a identidade da logo",
+  "description": "Prototipo 3: versao resumida (link na bio) da landing page de Janiza Lauro Nail Designer com a identidade da logo",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

@@ -1,6 +1,6 @@
-# Janiza Lauro Nail Designer: protótipo 2
+# Janiza Lauro Nail Designer: protótipo 3
 
-Variação visual do protótipo 1, com a identidade da logo (bege de mármore, marrom da marca, serifa fina e rótulos em caixa alta espaçada). Mesmo conteúdo, dados e agenda; muda só a aparência. Landing page e portfólio com agendamento pelo WhatsApp. React 19, TypeScript, Vite.
+Versão resumida no formato de link na bio: logo, botões empilhados e painéis que abrem (agenda, trabalhos, procedimentos), com a identidade da logo. Derivada do protótipo 2 (bege de mármore, marrom da marca, serifa fina e rótulos em caixa alta espaçada). Mesmo conteúdo, dados e agenda; muda só a aparência. Landing page e portfólio com agendamento pelo WhatsApp. React 19, TypeScript, Vite.
 
 ## Rodar
 

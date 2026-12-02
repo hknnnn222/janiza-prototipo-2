@@ -18,6 +18,8 @@ test.beforeEach(async ({ context, page }) => {
   await context.route(/https:\/\/www\.instagram\.com\/.*/, (route) => route.abort());
 });
 
+const open = (page: Page, name: string) => page.getByRole('button', { name, exact: true }).click();
+
 async function openWhatsApp(page: Page, click: () => Promise<void>): Promise<URL> {
   const popup = page.waitForEvent('popup');
   await click();
@@ -28,6 +30,7 @@ async function openWhatsApp(page: Page, click: () => Promise<void>): Promise<URL
 
 test('trabalho do portfólio gera a URL contextual', async ({ page }) => {
   await page.goto('/');
+  await open(page, 'Trabalhos reais');
   await page.getByRole('button', { name: 'Blindagem' }).click();
   await expect(page.getByTestId('trabalho-01')).toHaveCount(0);
   const url = await openWhatsApp(page, () =>
@@ -40,6 +43,7 @@ test('trabalho do portfólio gera a URL contextual', async ({ page }) => {
 
 test('serviço, dia e horário liberados compõem o pré-agendamento', async ({ page }) => {
   await page.goto('/');
+  await open(page, 'Procedimentos');
   await page.getByRole('link', { name: 'Escolher data para Esmaltação em Gel' }).click();
   await expect(page.getByRole('button', { name: 'Enviar pelo WhatsApp' })).toBeDisabled();
   await expect(page.getByRole('button', { name: /05\/12\/2099, indisponível/ })).toBeDisabled();
@@ -64,6 +68,7 @@ test('serviço, dia e horário liberados compõem o pré-agendamento', async ({ 
 
 test('consulta direta de serviço usa o número oficial', async ({ page }) => {
   await page.goto('/');
+  await open(page, 'Procedimentos');
   const url = await openWhatsApp(page, () =>
     page.getByRole('link', { name: 'Perguntar no WhatsApp sobre Blindagem' }).click(),
   );
@@ -73,11 +78,12 @@ test('consulta direta de serviço usa o número oficial', async ({ page }) => {
 
 test('link direto abre na seção', async ({ page }) => {
   await page.goto('/#agendar');
-  await expect(page.getByRole('heading', { name: 'Pré-agendamento' })).toBeInViewport();
+  await expect(page.getByRole('progressbar')).toBeInViewport();
 });
 
 test('embed bloqueado mostra fallback e a página não rola na horizontal', async ({ page }) => {
   await page.goto('/');
+  await open(page, 'Trabalhos reais');
   const card = page.getByTestId('trabalho-01');
   await card.scrollIntoViewIfNeeded();
   await expect(card.getByRole('link', { name: 'Ver o post no Instagram' })).toBeVisible();
